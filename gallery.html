@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EtopYa Tattoo Galeri – Muğla'daki en iyi dövme ve piercing çalışmaları. Minimal, realistik, renkli, kaplama ve daha fazlası.">
+    <title>Galeri — EtopYa Tattoo</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* GALERİ SAYFASI - TAM PREMİUM VİBE */
+        .gallery-hero {
+            position: relative;
+            height: 65vh;
+            min-height: 520px;
+            background: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.94)),
+                        url('https://plus.unsplash.com/premium_photo-1707674004083-ca21b6aaca38?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 80px;
+        }
+        .gallery-hero h1 {
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+        .gallery-hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 24px auto 0;
+            opacity: 0.95;
+        }
+
+        .gallery-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+        }
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+        .filter-btn {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.12);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(4px);
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(214,40,40,0.35);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            height: 380px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.5s cubic-bezier(0.25,0.8,0.25,1);
+            background: #111;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-16px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(214,40,40,0.4);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.12);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 30%, rgba(0,0,0,0.85));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-title {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .gallery-category {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .lightbox-close:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* CTA */
+        .gallery-cta {
+            text-align: center;
+            padding: 90px 40px;
+            background: linear-gradient(135deg, rgba(214,40,40,0.18), rgba(0,0,0,0.4));
+            border-radius: 20px;
+            border: 1px solid rgba(214,40,40,0.15);
+            margin: 100px 20px 0;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .gallery-cta h3 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        .gallery-cta p {
+            font-size: 1.3rem;
+            color: var(--muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 16px 36px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--accent-weak);
+            transform: translateY(-5px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* MOBİL UYUMLULUK */
+        @media (max-width: 768px) {
+            .gallery-hero { height: 55vh; min-height: 460px; background-attachment: scroll; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+            .gallery-item { height: 220px; }
+            .gallery-cta { padding: 60px 24px; margin: 60px 16px 0; }
+            .gallery-cta h3 { font-size: 2.4rem; }
+            .lightbox-close { top: 20px; right: 20px; font-size: 2.5rem; }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item { height: 300px; }
+            .filter-btn { padding: 10px 18px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="EtopYa Tattoo"></a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="studio.html">Stüdyomuz</a></li>
+                <li><a href="services.html">Servisler</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="career.html">Kariyer</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="gallery-hero">
+        <div>
+            <h1>Galeri</h1>
+            <p>Sanatçılarımızın elinden çıkan yüzlerce dövme ve piercing çalışması. Her biri bir hikaye anlatır.</p>
+        </div>
+    </section>
+
+    <main class="gallery-section">
+
+        <!-- FİLTRELER -->
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="Minimal">Minimal</button>
+            <button class="filter-btn" data-filter="Realistik">Realistik</button>
+            <button class="filter-btn" data-filter="Renkli">Renkli</button>
+            <button class="filter-btn" data-filter="Siyah-Beyaz">Siyah & Beyaz</button>
+            <button class="filter-btn" data-filter="Kaplama">Kaplama</button>
+            <button class="filter-btn" data-filter="Portre">Portre</button>
+            <button class="filter-btn" data-filter="Piercing">Piercing</button>
+        </div>
+
+        <!-- GALERİ GRID -->
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Örnek çalışmalar - senin kendi fotoğraflarını koy -->
+            <div class="gallery-item" data-category="Minimal">
+                <img src="images/gallery/1.webp" alt="Minimal dövme" loading="lazy">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Fine Line Lotus</div>
+                    <div class="gallery-category">Minimal</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="Realistik">
+                <img src="images/gallery/2.webp" alt="Realistik portre dövme" loading="lazy">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Aslan Portre</div>
+                    <div class="gallery-category">Realistik</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="Renkli">
+                <img src="images/gallery/3.webp" alt="Renkli dövme" loading="lazy">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Japon Balığı</div>
+                    <div class="gallery-category">Renkli</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="Kaplama">
+                <img src="images/gallery/4.webp" alt="Kaplama dövme" loading="lazy">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Kol Kaplama</div>
+                    <div class="gallery-category">Kaplama</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="Piercing">
+                <img src="images/gallery/5.webp" alt="Septum piercing" loading="lazy">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Septum & Helix</div>
+                    <div class="gallery-category">Piercing</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="Siyah-Beyaz">
+                <img src="images/gallery/6.webp" alt="Siyah beyaz dövme" loading="lazy">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Geometrik Desen</div>
+                    <div class="gallery-category">Siyah & Beyaz</div>
+                </div>
+            </div>
+            <!-- Daha fazla ekleyebilirsin -->
+        </div>
+
+        <!-- CTA -->
+        <div class="gallery-cta">
+            <h3>Kendi Hikayeni Yazmaya Hazır mısın?</h3>
+            <p>Beğendiğin bir çalışma varsa ya da tamamen sana özel bir tasarım istiyorsan, hemen randevu alalım!</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn-primary">Randevu Al</a>
+                <a href="https://wa.me/905417388144?text=Merhaba!%20Galeri%20sayfasından%20geliyorum,%20dövme%20hakkında%20görüşmek%20istiyorum." target="_blank" class="btn-secondary">WhatsApp'tan Yaz</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="closeLightbox">&times;</span>
+        <img src="" alt="" id="lightboxImg">
+    </div>
+
+    <footer>
+        <div class="footer-content" style="text-align:center;padding:40px 20px;background:var(--surface);color:var(--muted);">
+            <p><strong>Adres:</strong> Emirbeyazıt, Özer Türk Cd. No:3 Z03, 48000 Menteşe/Muğla</p>
+            <p><strong>Telefon:</strong> <a href="tel:+905417388144" style="color:var(--accent-weak);">0541 738 81 44</a></p>
+            <div class="social" style="margin:20px 0;font-size:1.8rem;">
+                <a href="https://www.instagram.com/etopya.tattoo/" target="_blank" style="color:#fff;margin:0 12px;"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/905417388144" target="_blank" style="color:#25D366;margin:0 12px;"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p><a href="privacy.html" style="color:var(--accent-weak);">KVKK ve Gizlilik Politikası</a></p>
+            <p>© 2025 EtopYa Tattoo. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Sabit WhatsApp -->
+    <a href="https://wa.me/905417388144?text=Merhaba!%20Kariyer%20f%C4%B1rsatlar%C4%B1%20i%C3%A7in%20ba%C5%9Fvurmak%20istiyorum." 
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp ile iletişime geç">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EtopYa Tattoo – Muğla'da profesyonel dövme ve piercing stüdyosu. Güncel blog yazıları, bakım ipuçları ve sanatçı röportajları.">
+    <title>Blog Yazısı Başlığı — EtopYa Tattoo</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* Tüm blog yazılarında kullanılan ortak stil */
+        .back-to-blog {
+            max-width: 900px;
+            margin: 40px auto 0;
+            padding: 0 40px;
+            text-align: left;
+        }
+        .back-to-blog a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 10px 0;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .back-to-blog a:hover { color: var(--accent-weak); border-bottom: 2px solid var(--accent-weak); transform: translateX(-4px); }
+        .back-to-blog a i { transition: transform 0.3s ease; }
+        .back-to-blog a:hover i { transform: translateX(-6px); }
+
+        .blog-article {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .blog-article h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .post-date {
+            text-align: center;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+        }
+        .blog-article img {
+            width: 100%;
+            height: auto;
+            max-height: 520px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 32px 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+        }
+        .post-content {
+            color: #e0e0e0;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        .post-content h3 {
+            color: var(--accent);
+            font-size: 1.65rem;
+            margin: 48px 0 20px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        .post-content h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        .post-content ul { padding-left: 24px; margin: 20px 0; }
+        .post-content ul li { margin: 12px 0; }
+        .post-content ul li::marker { color: var(--accent); }
+
+        .highlight-box {
+            background: rgba(214,40,40,0.15);
+            padding: 28px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent);
+            margin: 40px 0;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .blog-article { margin: 20px 16px; padding: 32px 24px; }
+            .blog-article h1 { font-size: 2.2rem; }
+            .back-to-blog { margin: 20px auto 0; padding: 0 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="EtopYa Tattoo"></a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="studio.html">Stüdyomuz</a></li>
+                <li><a href="services.html">Servisler</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="career.html">Kariyer</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Geri Butonu -->
+        <div class="back-to-blog">
+            <a href="blog.html">
+                <i class="fas fa-arrow-left"></i> Tüm Yazılar
+            </a>
+        </div>
+
+        <!-- BURADAN SONRA SADECE İÇERİĞİ DEĞİŞTİRİN -->
+        <article class="blog-article">
+            <h1>Blog Yazısı Başlığı</h1>
+            <p class="post-date">01 Ocak 2025</p>
+
+            <img src="images/blog-ornek.webp" alt="Blog görseli" loading="lazy">
+
+            <div class="post-content">
+                <p>Buraya yazının giriş paragrafı gelir. Okuyucunun dikkatini çekecek güçlü bir başlangıç yapın.</p>
+
+                <h3>Alt Başlık 1</h3>
+                <p>Detaylı açıklama…</p>
+
+                <h3>Alt Başlık 2</h3>
+                <ul>
+                    <li>Madde 1</li>
+                    <li>Madde 2</li>
+                    <li>Madde 3</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Önemli not / tavsiye / çağrı</strong><br>
+                    Burada okuyucuya ekstra değer katacak bir bilgi veya WhatsApp butonu yönlendirmesi olabilir.
+                </div>
+
+                <p>Son paragrafta tekrar randevu hatırlatması veya iletişim çağrısı yapabilirsiniz.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content" style="text-align:center;padding:40px 20px;background:var(--surface);color:var(--muted);">
+            <p><strong>Adres:</strong> Emirbeyazıt, Özer Türk Cd. No:3 Z03, 48000 Menteşe/Muğla</p>
+            <p><strong>Telefon:</strong> <a href="tel:+905417388144" style="color:var(--accent-weak);">0541 738 81 44</a></p>
+            <div class="social" style="margin:20px 0;font-size:1.8rem;">
+                <a href="https://www.instagram.com/etopya.tattoo/" target="_blank" style="color:#fff;margin:0 12px;"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/905417388144" target="_blank" style="color:#25D366;margin:0 12px;"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p><a href="privacy.html" style="color:var(--accent-weak);">KVKK ve Gizlilik Politikası</a></p>
+            <p>© 2025 EtopYa Tattoo. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Sabit WhatsApp -->
+    <a href="https://wa.me/905417388144?text=Merhaba!%20Kariyer%20f%C4%B1rsatlar%C4%B1%20i%C3%A7in%20ba%C5%9Fvurmak%20istiyorum." 
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp ile iletişime geç">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

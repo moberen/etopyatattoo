@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EtopYa Tattoo - Muğla Menteşe'deki hijyenik ve profesyonel dövme stüdyomuz. Sanatçılarımızla tanışın, stüdyomuzu görün.">
+    <title>EtopYa Tattoo | Stüdyomuz</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* gallery.html, blog.html, contact.html ile %100 AYNI STİLLER */
+        .page-header {
+            position: relative;
+            height: 70vh;
+            min-height: 520px;
+            background: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.94)),
+                        url('images/Header1.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        .page-header h1 {
+            font-size: clamp(4.5rem, 11vw, 8rem);
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 3px;
+        }
+
+        .main-content {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 3rem;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 70px;
+            font-weight: 800;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.35rem;
+            line-height: 1.9;
+            color: var(--muted);
+            max-width: 900px;
+            margin: 0 auto 100px;
+        }
+
+        /* VIDEO */
+        .video-wrapper {
+            max-width: 1000px;
+            margin: 0 auto 100px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.7);
+        }
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+        }
+
+        /* SANATÇILAR – gallery.html'deki kartlarla aynı */
+        .artist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            margin: 80px 0;
+        }
+        .artist-card {
+            background: var(--surface);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+            transition: transform 0.4s ease;
+        }
+        .artist-card:hover {
+            transform: translateY(-20px);
+        }
+        .artist-img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+        .artist-info {
+            padding: 35px 25px;
+            text-align: center;
+        }
+        .artist-info h3 {
+            font-size: 1.9rem;
+            color: #fff;
+            margin: 0 0 0 12px;
+        }
+        .artist-info p {
+            color: var(--muted);
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+        }
+        .artist-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-solid {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-solid:hover {
+            background: var(--accent-weak);
+            transform: translateY(-4px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+        .btn-outline:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* İLETİŞİM KARTLARI – contact.html ile aynı */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 60px;
+        }
+        .info-card {
+            background: var(--surface);
+            padding: 45px 30px;
+            border-radius: 18px;
+            text-align: center;
+            border-left: 6px solid var(--accent);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        }
+        .info-card h4 {
+            font-size: 1.7rem;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .info-card p, .info-card a {
+            color: var(--muted);
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        .info-card a {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* MOBİL UYUK – gallery.html ile tamamen aynı */
+        @media (max-width: 992px) {
+            .page-header { height: 60vh; }
+            .main-content { padding: 80px 20px; }
+        }
+        @media (max-width: 768px) {
+            .page-header {
+                height: 55vh;
+                background-attachment: scroll;
+            }
+            .section-title { font-size: 2.6rem; margin-bottom: 50px; }
+            .intro-text { font-size: 1.25rem; margin-bottom: 80px; }
+            .artist-img { height: 350px; }
+        }
+        @media (max-width: 480px) {
+            .page-header { height: 50vh; min-height: 460px; }
+            .page-header h1 { font-size: 4rem; }
+            .main-content { padding: 60px 15px; }
+            .section-title { font-size: 2.3rem; }
+            .intro-text { font-size: 1.15rem; }
+            .artist-buttons { flex-direction: column; }
+            .btn { width: 100%; }
+            .info-card { padding: 35px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER – gallery.html ile aynı -->
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="EtopYa Tattoo"></a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="studio.html" class="active">Stüdyomuz</a></li>
+                <li><a href="services.html">Servisler</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="career.html">Kariyer</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- BAŞLIK -->
+    <div class="page-header">
+        <h1>Stüdyomuz</h1>
+    </div>
+
+    <!-- ANA İÇERİK -->
+    <div class="main-content">
+
+        <p class="intro-text">
+            EtopYa Tattoo, 2020 yılından beri Muğla Menteşe’de sanat, hijyen ve profesyonellik anlayışıyla hizmet vermektedir. 
+            Otoklavla sterilize edilen ekipmanlarımız, tek kullanımlık malzemelerimiz ve deneyimli sanatçılarımızla bölgenin en güvenilir adresiyiz. 
+            Her dövme bir sanat eseridir ve sizin için en iyisini yapıyoruz.
+        </p>
+
+        <!-- STÜDYO VİDEO -->
+        <h2 class="section-title">Stüdyo Turu</h2>
+        <div class="video-wrapper">
+            <video controls playsinline preload="metadata" poster="images/Header1.jpg">
+                <source src="videos/Stüdyo.mp4" type="video/mp4">
+                Tarayıcınız video oynatmayı desteklemiyor.
+            </video>
+        </div>
+
+        <!-- SANATÇILAR -->
+        <h2 class="section-title">Sanatçılarımız</h2>
+        <div class="artist-grid">
+            <div class="artist-card">
+                <img src="images/team/artist1.jpg" alt="Eylem Topa" class="artist-img">
+                <div class="artist-info">
+                    <h3>Eylem Topa</h3>
+                    <p>Uzmanlık: Realistik & Portre Dövme</p>
+                    <div class="artist-buttons">
+                        <a href="gallery.html" class="btn btn-solid">Portfolyo</a>
+                        <a href="contact.html" class="btn btn-outline">Randevu Al</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="artist-card">
+                <img src="images/team/artist2.jpg" alt="Sanatçı 2" class="artist-img">
+                <div class="artist-info">
+                    <h3>İsim Soyisim</h3>
+                    <p>Uzmanlık: Piercing & Minimal Dövme</p>
+                    <div class="artist-buttons">
+                        <a href="gallery.html" class="btn btn-solid">Portfolyo</a>
+                        <a href="contact.html" class="btn btn-outline">Randevu Al</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="artist-card">
+                <img src="images/team/artist3.jpg" alt="Ahmet Furkan Yaşar" class="artist-img">
+                <div class="artist-info">
+                    <h3>Ahmet Furkan Yaşar</h3>
+                    <p>Uzmanlık: Renkli & Kapsama Dövmeler</p>
+                    <div class="artist-buttons">
+                        <a href="gallery.html" class="btn btn-solid">Portfolyo</a>
+                        <a href="contact.html" class="btn btn-outline">Randevu Al</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- İLETİŞİM & ZİYARET -->
+        <h2 class="section-title">İletişim & Ziyaret</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>Adres</h4>
+                <p>Emirbeyazıt, Özer Türk Cd. No:3 Z03<br>48000 Menteşe / Muğla</p>
+            </div>
+            <div class="info-card">
+                <h4>Çalışma Saatleri</h4>
+                <p>Pazartesi - Cumartesi: 10:00 - 20:00<br>Pazar: Kapalı</p>
+            </div>
+            <div class="info-card">
+                <h4>Bize Ulaşın</h4>
+                <p>0541 738 81 44<br>
+                   <a href="https://wa.me/905417388144" target="_blank">WhatsApp'tan Yaz</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+ <footer>
+        <div class="footer-content" style="text-align:center;padding:40px 20px;background:var(--surface);color:var(--muted);">
+            <p><strong>Adres:</strong> Emirbeyazıt, Özer Türk Cd. No:3 Z03, 48000 Menteşe/Muğla</p>
+            <p><strong>Telefon:</strong> <a href="tel:+905417388144" style="color:var(--accent-weak);">0541 738 81 44</a></p>
+            <div class="social" style="margin:20px 0;font-size:1.8rem;">
+                <a href="https://www.instagram.com/etopya.tattoo/" target="_blank" style="color:#fff;margin:0 12px;"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/905417388144" target="_blank" style="color:#25D366;margin:0 12px;"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p><a href="privacy.html" style="color:var(--accent-weak);">KVKK ve Gizlilik Politikası</a></p>
+            <p>© 2025 EtopYa Tattoo. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Sabit WhatsApp -->
+    <a href="https://wa.me/905417388144?text=Merhaba!%20Kariyer%20f%C4%B1rsatlar%C4%B1%20i%C3%A7in%20ba%C5%9Fvurmak%20istiyorum." 
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp ile iletişime geç">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

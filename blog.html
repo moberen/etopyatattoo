@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EtopYa Tattoo Blog – Dövme bakımı, piercing fiyatları, tasarım ipuçları ve sanatçı sırları. Muğla'nın en iyi dövme stüdyosu.">
+    <title>Blog — EtopYa Tattoo</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* Blog sayfası özel stilleri – ateş gibi duruyor */
+        .blog-hero {
+            position: relative;
+            height: 60vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1557130641-1b14718f096a?q=80&w=1026&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 60px;
+        }
+        .blog-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(214,40,40,0.15) 0%, transparent 70%);
+        }
+        .blog-hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+        .blog-hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 20px auto 0;
+            opacity: 0.95;
+        }
+
+        .blog-section .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .blog-card {
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(214,40,40,0.25);
+        }
+
+        .blog-image {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+
+        .blog-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 60%, rgba(0,0,0,0.8));
+        }
+
+        .blog-content {
+            padding: 24px;
+        }
+
+        .blog-date {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .blog-card h3 {
+            font-size: 1.4rem;
+            margin: 12px 0;
+            line-height: 1.3;
+        }
+
+        .blog-card h3 a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .blog-card h3 a:hover {
+            color: var(--accent-weak);
+        }
+
+        .blog-card p {
+            color: #ccc;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .read-time {
+            color: var(--muted);
+        }
+
+        .read-more {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: var(--accent-weak);
+            transform: translateX(4px);
+        }
+
+        /* Kategori etiketleri */
+        .tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--accent);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .blog-hero { height: 50vh; min-height: 400px; }
+            .blog-grid { grid-template-columns: 1fr; gap: 24px; }
+            .blog-card:hover { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="EtopYa Tattoo"></a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="studio.html">Stüdyomuz</a></li>
+                <li><a href="services.html">Servisler</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="career.html">Kariyer</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO BÖLÜMÜ -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1>Blog</h1>
+            <p>Dövme sanatı, piercing trendleri, bakım sırları ve ilham verici hikayeler. EtopYa Tattoo dünyasından en güncel yazılar burada.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="blog-section">
+            <div class="container">
+                <div class="blog-grid">
+
+                    <!-- 1. YAZI -->
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <span class="tag">Bakım</span>
+                            <img src="images/Blog1.jpg" alt="Dövme sonrası bakım" loading="lazy">
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-date">14 Kasım 2025</span>
+                            <h3><a href="blog-post-1.html">Dövme Sonrası Bakım Nasıl Yapılır?</a></h3>
+                            <p>İlk 72 saatten uzun vadeli bakıma kadar tüm aşamalar. Dövmenizin 10 yıl sonra bile capcanlı kalması için altın kurallar.</p>
+                            <div class="blog-meta">
+                                <span class="read-time">5 dakika</span>
+                                <a href="blog-post-1.html" class="read-more">Oku →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. YAZI -->
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <span class="tag">Piercing</span>
+                            <img src="images/Blog2.png" alt="Piercing fiyatları 2025" loading="lazy">
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-date">12 Kasım 2025</span>
+                            <h3><a href="blog-post-2.html">2025 Piercing Fiyatları ve Türleri</a></h3>
+                            <p>Sadece titanyum takılarla yapılan tüm piercing türleri, iyileşme süreleri ve Muğla güncel fiyat listesi.</p>
+                            <div class="blog-meta">
+                                <span class="read-time">4 dakika</span>
+                                <a href="blog-post-2.html" class="read-more">Oku →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. YAZI -->
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <span class="tag">Tasarım</span>
+                            <img src="images/Blog3.png" alt="Dövme tasarımı seçimi" loading="lazy">
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-date">10 Kasım 2025</span>
+                            <h3><a href="blog-post-3.html">Dövme Tasarımı Seçerken Nelere Dikkat Etmeli?</a></h3>
+                            <p>Stil, boyut, yer seçimi ve 20 yıl sonra pişman olmamak için bilmeniz gereken her şey.</p>
+                            <div class="blog-meta">
+                                <span class="read-time">6 dakika</span>
+                                <a href="blog-post-3.html" class="read-more">Oku →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content" style="text-align:center;padding:40px 20px;background:var(--surface);color:var(--muted);">
+            <p><strong>Adres:</strong> Emirbeyazıt, Özer Türk Cd. No:3 Z03, 48000 Menteşe/Muğla</p>
+            <p><strong>Telefon:</strong> <a href="tel:+905417388144" style="color:var(--accent-weak);">0541 738 81 44</a></p>
+            <div class="social" style="margin:20px 0;font-size:1.8rem;">
+                <a href="https://www.instagram.com/etopya.tattoo/" target="_blank" style="color:#fff;margin:0 12px;"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/905417388144" target="_blank" style="color:#25D366;margin:0 12px;"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p><a href="privacy.html" style="color:var(--accent-weak);">KVKK ve Gizlilik Politikası</a></p>
+            <p>© 2025 EtopYa Tattoo. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Sabit WhatsApp -->
+    <a href="https://wa.me/905417388144?text=Merhaba!%20Kariyer%20f%C4%B1rsatlar%C4%B1%20i%C3%A7in%20ba%C5%9Fvurmak%20istiyorum." 
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp ile iletişime geç">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EtopYa Tattoo - Muğla'da profesyonel dövme ve piercing hizmetleri.">
+    <title>EtopYa Tattoo | Servisler</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="EtopYa Tattoo"></a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="studio.html">Stüdyomuz</a></li>
+                <li><a href="services.html">Servisler</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="career.html">Kariyer</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/905417388144" class="whatsapp-button">WhatsApp</a>
+    </header>
+
+    <main>
+        <section class="services">
+            <h2>Hizmetlerimiz</h2>
+            <p class="services-intro">EtopYa Tattoo olarak, dövme ve piercing alanında çeşitli profesyonel hizmetler sunuyoruz. Her hizmet, hijyen standartlarına ve sanatsal mükemmeliyete bağlı kalınarak gerçekleştirilir.</p>
+            
+            <div class="tabs">
+                <button class="tab-button active" onclick="openTab(event, 'tattoo')">🎨 Dövme</button>
+                <button class="tab-button" onclick="openTab(event, 'piercing')">✨ Piercing</button>
+            </div>
+
+            <div id="tattoo" class="tab-content active">
+                <h3>Dövme Hizmetleri</h3>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-header">
+                            <h4>🎯 Custom Tasarımlar</h4>
+                            <span class="price-tag">500 - 5000 TL</span>
+                        </div>
+                        <p>Özel tasarım dövmeler, sanatçılarımız tarafından sizin isteklerinize göre hazırlanır. Kişisel tercihiniz ve stil yansıtılan her tasarım, kalıcı bir sanat eseri haline gelir.</p>
+                        <img src="https://source.unsplash.com/featured/?tattoo" alt="Muğla dövme örneği" loading="lazy">
+                    </div>
+                    <div class="service-card">
+                        <div class="service-header">
+                            <h4>🔄 Cover-up</h4>
+                            <span class="price-tag">1000 - 3000 TL</span>
+                        </div>
+                        <p>Eski dövmelerinizi kapatmak için özel teknikler kullanıyoruz. Uzman sanatçılarımız, eski tasarımları tamamen gizleyen yeni ve güzel dövmeler oluşturur.</p>
+                        <img src="https://source.unsplash.com/featured/?coverup" alt="Muğla cover-up dövme örneği" loading="lazy">
+                    </div>
+                    <div class="service-card">
+                        <div class="service-header">
+                            <h4>🖼️ Minimalist/Realistik Stiller</h4>
+                            <span class="price-tag">500 - 4000 TL</span>
+                        </div>
+                        <p>Minimalist ve gerçekçi dövme stillerinde uzmanız. İnce detaylardan fotorealistik çalışmalara kadar her türlü tasarımda mükemmeliyeti hedefleriz.</p>
+                        <img src="https://source.unsplash.com/featured/?minimalist-tattoo" alt="Muğla minimalist dövme örneği" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <div id="piercing" class="tab-content">
+                <h3>Piercing Hizmetleri</h3>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-header">
+                            <h4>👂 Kulak/Burun/Dil Piercing</h4>
+                            <span class="price-tag">100 - 500 TL</span>
+                        </div>
+                        <p>Hijyenik ortamda profesyonel piercing uygulamaları yapılmaktadır. Steril ekipman ve en yüksek hijyen standartları ile güvenli bir deneyim sağlıyoruz.</p>
+                        <img src="https://source.unsplash.com/featured/?piercing" alt="Kulak piercing örneği" loading="lazy">
+                    </div>
+                    <div class="service-card">
+                        <div class="service-header">
+                            <h4>🛡️ Hijyen Prosedürleri</h4>
+                            <span class="price-tag">Dahil</span>
+                        </div>
+                        <p>Tüm piercing işlemleri, en yüksek hijyen standartlarına uygun olarak gerçekleştirilir. Enfeksiyon riskini minimize etmek için steril iğneler ve kapiller maske kullanılır.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-header">
+                            <h4>📊 Ağrı Danışmanlığı</h4>
+                            <span class="price-tag">Ücretsiz</span>
+                        </div>
+                        <p>Her piercing türünün ağrı seviyesi hakkında detaylı bilgi verilir. Rahatlığınız için danışma ve kişisel önerilerde bulunulur.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="services-cta">
+            <h3>Hemen Randevu Alın</h3>
+            <p>Sizin tasarımınızı gerçeğe dönüştürmeye hazırız. İletişim sayfamızdan bize ulaşın veya WhatsApp üzerinden hızlı bir şekilde randevu planlayın.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn-primary">📞 İletişim Formu</a>
+                <a href="https://wa.me/905417388144" target="_blank" class="btn-secondary">💬 WhatsApp ile Randevu</a>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="services-faq">
+            <h3>Sık Sorulan Sorular</h3>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>❓ Dövme süresi ne kadar?</h4>
+                    <p>Dövme süresi, boyut ve kompleksiteye bağlı olarak 30 dakika ile 4 saati arasında değişir. Detaylar için randevu sırasında konuşabiliriz.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>💊 Ağrı var mı?</h4>
+                    <p>Dövme yaparken belirli bir ağrı hissedilir, ancak çoğu kişi bunu tolere edilebilir bulur. Piercing ise anlık bir ağrı sonra rahatlar.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>🏥 Bakım nasıl yapılır?</h4>
+                    <p>Dövme sonrası detaylı bakım talimatları verilir. Blog sayfamızda da kapsamlı rehberler bulabilirsiniz.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>📸 Tasarım getirmeli miyim?</h4>
+                    <p>Tasarım referansları getirmekten memnunuz, ama sanatçılarımız sizin isteklerinize uygun özel tasarımlar da oluşturabilir.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Telefon: 05417388144</p>
+        <a href="https://www.instagram.com/etopya.tattoo/" target="_blank">Instagram</a>
+        <a href="privacy.html">KVKK Gizlilik Politikası</a>
+        <p>Copyright © 2025 EtopYa Tattoo</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabbuttons;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";  
+            }
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].className = tabbuttons[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";  
+            evt.currentTarget.className += " active";
+        }
+    </script>
+    <!-- WhatsApp Sabit Buton -->
+<a href="https://wa.me/905551234567?text=Merhaba!%20Dövme%20randevusu%20hakkında%20bilgi%20alabilir%20miyim?" 
+   class="whatsapp-float" 
+   target="_blank"
+   aria-label="WhatsApp ile iletişime geç">
+    <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EtopYa Tattoo İletişim – Muğla Menteşe'de dövme ve piercing randevusu alın. WhatsApp, telefon, adres ve harita.">
+    <title>İletişim — EtopYa Tattoo</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* İletişim sayfası - blog ve kariyerle aynı tasarım dili */
+        .contact-hero {
+            position: relative;
+            height: 65vh;
+            min-height: 520px;
+            background: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.94)),
+                        url('https://images.unsplash.com/photo-1570106786245-ce68ce6503f8?q=80&w=1104&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        .contact-hero h1 {
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+        .contact-hero p {
+            font-size: 1.35rem;
+            max-width: 800px;
+            margin: 24px auto 0;
+            opacity: 0.95;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin: 80px auto;
+            max-width: 1300px;
+            padding: 0 20px;
+        }
+        .info-card {
+            background: var(--surface);
+            padding: 40px 28px;
+            border-radius: 16px;
+            text-align: center;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(214,40,40,0.25);
+        }
+        .info-card i {
+            font-size: 3.2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .info-card h3 {
+            font-size: 1.6rem;
+            margin: 16px 0;
+            color: #fff;
+        }
+        .info-card p, .info-card a {
+            color: #ddd;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        .info-card a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .info-card a:hover { color: var(--accent-weak); }
+
+        .map-section {
+            margin: 100px auto;
+            max-width: 1300px;
+            padding: 0 20px;
+        }
+        .map-section h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        .form-wrapper {
+            max-width: 1000px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+        }
+        .form-container {
+            background: var(--surface);
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 60px rgba(0,0,0,0.7);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .form-container h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+        .form-container > p {
+            text-align: center;
+            color: var(--muted);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+        .contact-form label {
+            color: #fff;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(214,40,40,0.2);
+        }
+        .contact-form select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+            padding-right: 48px;
+            cursor: pointer;
+        }
+        /* SELECT BOX SEÇENEKLERİ - BEYAZ ARKA PLAN + SİYAH YAZI */
+        .contact-form select option {
+            background: #fff !important;
+            color: #333 !important;
+            padding: 8px 12px;
+        }
+        .contact-form select option:checked {
+            background: var(--accent) !important;
+            color: #fff !important;
+        }
+        .contact-form select option:hover {
+            background: #f0f0f0 !important;
+            color: #333 !important;
+        }
+        .contact-form textarea { 
+            resize: vertical; 
+            min-height: 140px;
+        }
+        .contact-form .full-width { 
+            grid-column: 1 / -1; 
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .checkbox-group input {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--accent);
+            margin-top: 2px;
+        }
+        .checkbox-group label {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .checkbox-group a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .checkbox-group a:hover {
+            color: var(--accent-weak);
+        }
+
+        .form-submit {
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: #fff;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            background: var(--accent-weak);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(214,40,40,0.4);
+        }
+        .btn-submit:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #form-status {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.1rem;
+            display: none;
+            border: 1px solid;
+        }
+        #form-status.success {
+            background: rgba(76,175,80,0.2);
+            color: #4caf50;
+            border-color: #4caf50;
+        }
+        #form-status.error {
+            background: rgba(244,67,54,0.2);
+            color: #f44336;
+            border-color: #f44336;
+        }
+
+        /* MOBİL UYUMLULUK */
+        @media (max-width: 768px) {
+            .contact-hero { 
+                height: 55vh; 
+                min-height: 460px; 
+                background-attachment: scroll; 
+            }
+            .contact-info-grid { 
+                gap: 24px; 
+                margin: 60px auto; 
+            }
+            .info-card { 
+                padding: 32px 20px; 
+            }
+            .info-card i { 
+                font-size: 2.8rem; 
+            }
+            .map-section h2 { 
+                font-size: 2.2rem; 
+                margin-bottom: 30px; 
+            }
+            .form-container { 
+                padding: 40px 24px; 
+            }
+            .contact-form { 
+                grid-template-columns: 1fr; 
+                gap: 24px; 
+            }
+            .btn-submit { 
+                width: 100%; 
+                padding: 18px; 
+                font-size: 1.1rem; 
+            }
+            .checkbox-group { 
+                flex-direction: column; 
+                gap: 8px; 
+            }
+        }
+        @media (max-width: 480px) {
+            .form-container { 
+                padding: 32px 16px; 
+            }
+            .contact-hero h1 { 
+                font-size: 3.2rem; 
+            }
+            .contact-info-grid { 
+                grid-template-columns: 1fr; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="EtopYa Tattoo"></a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="studio.html">Stüdyomuz</a></li>
+                <li><a href="services.html">Servisler</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="career.html">Kariyer</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="contact-hero">
+        <div>
+            <h1>İletişim</h1>
+            <p>Dövme, piercing, tasarım danışmanlığı veya sadece sohbet etmek için bize yazın. 7/24 WhatsApp'tayız!</p>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- BİLGİ KARTLARI -->
+        <div class="contact-info-grid">
+            <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Adres</h3>
+                <p>Emirbeyazıt, Özer Türk Cd. No:3 Z03<br><strong>48000 Menteşe / Muğla</strong></p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-clock"></i>
+                <h3>Çalışma Saatleri</h3>
+                <p>Pazartesi - Cumartesi<br><strong>11:00 - 20:00</strong></p>
+                <p>Pazar: <strong>Kapalı</strong></p>
+            </div>
+            <div class="info-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>Hızlı İletişim</h3>
+                <p><a href="tel:+905417388144">0541 738 81 44</a></p>
+                <p><a href="https://wa.me/905417388144" target="_blank">WhatsApp'tan Yaz</a></p>
+            </div>
+        </div>
+
+        <!-- HARİTA -->
+        <div class="map-section">
+            <h2>Bizi Bulun</h2>
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1588.7088750447444!2d28.36063340742356!3d37.214056822860165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14bf73d9f2de65f1%3A0x3288222b148a835!2sEtopya%20Tattoo!5e0!3m2!1str!2str!4v1763217813014!5m2!1str!2str"
+                width="100%" height="500" style="border:0;border-radius:20px;box-shadow:0 15px 50px rgba(0,0,0,0.6);"
+                allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-wrapper">
+            <div class="form-container">
+                <h2>Bize Yazın</h2>
+                <p>Randevu talebi, fiyat sorusu veya tasarım fikriniz varsa en geç 1 saat içinde dönüş yapıyoruz.</p>
+
+                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+                    <input type="hidden" name="access_key" value="0291a554-635e-4700-b212-8dc32d2d670e">
+                    <input type="hidden" name="redirect" value="https://etopyatattoo.com/thank-you.html">
+
+                    <div class="full-width">
+                        <label>İsim Soyisim <span style="color:var(--accent);">*</span></label>
+                        <input type="text" name="name" required placeholder="Adınız Soyadınız">
+                    </div>
+
+                    <div>
+                        <label>E-posta <span style="color:var(--accent);">*</span></label>
+                        <input type="email" name="email" required placeholder="ornek@email.com">
+                    </div>
+
+                    <div>
+                        <label>Telefon</label>
+                        <input type="tel" name="phone" placeholder="05XX XXX XX XX">
+                    </div>
+
+                    <div>
+                        <label>Hizmet <span style="color:var(--accent);">*</span></label>
+                        <select name="service" required>
+                            <option value="" disabled selected>Seçiniz</option>
+                            <option value="dovme">Dövme</option>
+                            <option value="piercing">Piercing</option>
+                            <option value="her-ikisi">Her İkisi</option>
+                            <option value="danismanlik">Tasarım Danışmanlığı</option>
+                        </select>
+                    </div>
+
+                    <div class="full-width">
+                        <label>Mesajınız <span style="color:var(--accent);">*</span></label>
+                        <textarea name="message" rows="6" required placeholder="Randevu tarihi, dövme fikri veya sorunuz..."></textarea>
+                    </div>
+
+                    <div class="full-width checkbox-group">
+                        <input type="checkbox" id="kvkk" name="kvkk" required>
+                        <label for="kvkk">
+                            Verilerimin <a href="privacy.html">KVKK</a> kapsamında işlenmesini onaylıyorum. <span style="color:var(--accent);">*</span>
+                        </label>
+                    </div>
+
+                    <div class="form-submit">
+                        <button type="submit" class="btn-submit">Gönder</button>
+                    </div>
+                </form>
+
+                <div id="form-status" role="alert" aria-live="polite"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content" style="text-align:center;padding:40px 20px;background:var(--surface);color:var(--muted);">
+            <p><strong>Adres:</strong> Emirbeyazıt, Özer Türk Cd. No:3 Z03, 48000 Menteşe/Muğla</p>
+            <p><strong>Telefon:</strong> <a href="tel:+905417388144" style="color:var(--accent-weak);">0541 738 81 44</a></p>
+            <div class="social" style="margin:20px 0;font-size:1.8rem;">
+                <a href="https://www.instagram.com/etopya.tattoo/" target="_blank" style="color:#fff;margin:0 12px;"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/905417388144" target="_blank" style="color:#25D366;margin:0 12px;"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p><a href="privacy.html" style="color:var(--accent-weak);">KVKK ve Gizlilik Politikası</a></p>
+            <p>© 2025 EtopYa Tattoo. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Sabit WhatsApp -->
+    <a href="https://wa.me/905417388144?text=Merhaba!%20Kariyer%20f%C4%B1rsatlar%C4%B1%20i%C3%A7in%20ba%C5%9Fvurmak%20istiyorum." 
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp ile iletişime geç">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

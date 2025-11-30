@@ -1,0 +1,126 @@
+/* Responsive styles (mobile-first) */
+
+body { font-size: 16px; }
+
+/* Header adjustments for small screens */
+header { 
+    padding: 12px 14px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+header .logo {
+    order: 1;
+}
+
+header .hamburger {
+    display: flex;
+    order: 2;
+}
+
+header nav {
+    order: 3;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    display: block;
+}
+
+header nav.active {
+    max-height: 500px;
+    padding-top: 10px;
+}
+
+nav ul { 
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 0;
+    list-style: none;
+    margin: 0;
+}
+
+nav a { 
+    display: block;
+    padding: 12px 6px;
+    color: #e6e6e6;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+nav a:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.04);
+}
+
+header .whatsapp-button {
+    order: 4;
+}
+
+/* Hero on small screens: reduce height */
+.hero { height: 60vh; background-size: cover; background-position: center; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+
+.instagram-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+
+.play-icon { font-size: 32px; width: 48px; height: 48px; }
+
+.instagram-feed h3 { font-size: 20px; margin-bottom: 24px; }
+
+.blog-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+
+.blog-image { height: 150px; }
+
+.blog-card h4 { font-size: 16px; }
+
+.blog-card p { font-size: 13px; }
+
+.contact-form { display: flex; flex-direction: column; gap: 12px; }
+
+@media (min-width: 768px) {
+    header {
+        flex-wrap: nowrap;
+    }
+
+    header .hamburger {
+        display: none;
+    }
+
+    header nav {
+        order: 2;
+        width: auto;
+        max-height: none;
+        padding-top: 0;
+    }
+
+    nav ul { 
+        flex-direction: row;
+        align-items: center;
+        gap: 18px;
+    }
+
+    nav a { 
+        display: inline-block;
+        padding: 8px 6px;
+    }
+
+    header .whatsapp-button {
+        order: 3;
+    }
+
+    nav ul { flex-direction: row; align-items: center; }
+    nav a { margin: 0 8px; }
+    .hero { height: 72vh; }
+}
+
+@media (min-width: 1024px) {
+    .gallery { gap: 18px; }
+    .contact-form { flex-direction: row; justify-content: space-between; }
+    .hero { height: 80vh; }
+}
